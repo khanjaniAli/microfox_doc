@@ -81,6 +81,7 @@ class _SideMenuState extends State<SideMenu> {
                 selectedTileColor: Colors.white10,
                 onTap: () {
                   setState(() => selectedIndex = index);
+                  swaggerController.selectedEndpoint.value = swaggerController.endpoints[index];
                 },
                 shape: Border(left: isSelected(index) ? BorderSide(color: getColor(swaggerController.endpoints[index].method), width: 5) : BorderSide()),
                 trailing: Method(

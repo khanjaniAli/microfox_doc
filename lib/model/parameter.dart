@@ -4,8 +4,10 @@ class Parameter {
   final bool required;
   final String? schemaType;
   final dynamic example;
+  final String? description;
+  final String? type;
 
-  Parameter({required this.name, required this.location, required this.required, this.schemaType, this.example});
+  Parameter({required this.name, required this.location, required this.required, this.schemaType, this.example, this.description, this.type});
 
   factory Parameter.fromMap(Map<String, dynamic> m) {
     final schema = m['schema'] as Map<String, dynamic>?;
@@ -19,6 +21,8 @@ class Parameter {
       required: (m['required'] == true),
       schemaType: t,
       example: m['example'],
+      description: m['description'],
+      type: m['type'],
     );
   }
 }

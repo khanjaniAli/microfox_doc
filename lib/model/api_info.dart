@@ -5,8 +5,9 @@ class ApiInfo {
   final String termsOfService;
   final Map<String, String> contacts;
   final Map<String, String> licence;
+  final Map<String, dynamic> definitions;
 
-  ApiInfo(this.description, this.version, this.title, this.termsOfService, this.contacts, this.licence);
+  ApiInfo(this.description, this.version, this.title, this.termsOfService, this.contacts, this.licence, this.definitions);
 
   factory ApiInfo.fromJson(Map<String, dynamic> json) {
     return ApiInfo(
@@ -20,6 +21,7 @@ class ApiInfo {
       (json['license'] as Map<String, dynamic>?)
           ?.map((k, v) => MapEntry(k, v.toString())) ??
           {},
+        (json['definitions'] ?? {}),
     );
   }
 }

@@ -11,6 +11,7 @@ import 'package:microfox_doc/model/request_body.dart';
 class SwaggerController extends GetxController {
   var endpoints = <Endpoint>[].obs;
   var apiInfo = Rxn<ApiInfo>();
+  var selectedEndpoint = Rxn<Endpoint>();
 
   void fetchSwaggerJson() async {
     final response = await http.get(Uri.parse('https://petstore.swagger.io/v2/swagger.json'));
